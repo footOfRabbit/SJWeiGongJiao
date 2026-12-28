@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>松江微公交</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <!-- 标题栏：整条可拖动 -->
+      <header class="bar" data-tauri-drag-region>
+        <span class="dot"></span>
+        <span class="title" data-tauri-drag-region>松江微公交</span>
+        <div class="tools">
+          <button id="opa" title="面板透明度">透</button>
+          <button id="pin" title="置顶">顶</button>
+          <button id="min" title="最小化">—</button>
+          <button id="close" title="隐藏到托盘">✕</button>
+        </div>
+      </header>
+
+      <!-- 视图一：线路与站点 -->
+      <section class="view" id="viewLine">
+        <div class="search">
+          <input id="line" value="松江26路" placeholder="线路名，如 松江26路" />
+          <button id="fav" class="fav" title="收藏 / 取消收藏当前线路">☆</button>
+          <button id="go" class="go">查询</button>
+        </div>
+        <div class="favs" id="favs"></div>
+        <div class="dir">
+          <button id="up" class="on">开往 —</button>
+          <button id="down">开往 —</button>
+        </div>
+        <div class="lineinfo">
+          <span class="path" id="path">—</span>
+          <span class="times" id="times"></span>
+        </div>
+        <div class="stations" id="stations"></div>
+      </section>
+
+      <!-- 视图二：某站点到站预报 -->
+      <section class="view" id="viewPro">
+        <div class="pro-head">
+          <button id="back" class="back" title="返回站点列表">‹</button>
+          <span class="pro-name" id="proName"></span>
+          <span class="muted" id="proRefresh"></span>
+        </div>
+        <div class="buses" id="buses"></div>
+      </section>
+
+      <!-- 当前定位（面包屑，仅展示） -->
+      <div class="crumb" id="crumb">—</div>
+    </div>
+
+    <!-- 底板透明度调节浮层（放在 .app 之外，不受底板透明度影响） -->
+    <div class="opa-panel" id="opaPanel">
+      <label for="opaRange">底板不透明度 <span id="opaVal">100%</span></label>
+      <input id="opaRange" type="range" min="30" max="100" step="1" value="100" />
+    </div>
+  </body>
+</html>
